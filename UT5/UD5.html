@@ -1615,8 +1615,91 @@ FLUSH <span class="token keyword keyword-PRIVILEGES">PRIVILEGES</span><span clas
 <p>Por último, para saber los permisos del usuario actual, podemos ejecutar <code>SHOW GRANTS FOR 'nombre_usuario'[@host]</code>. Si queremos saber los permisos del usuario actual, podemos ejecutar:</p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SHOW">SHOW</span> GRANTS <span class="token keyword keyword-FOR">FOR</span> <span class="token keyword keyword-CURRENT_USER">CURRENT_USER</span><span class="token punctuation">;</span>
 </code></pre><h3 id="eliminar-permisos">Eliminar permisos </h3>
-<h3 id="creación-de-roles">Creación de roles </h3>
+<p>Para eliminar permisos de un usuario, utilizaremos la sentencia <code>REVOKE</code>.</p>
+<p>En este ejemplo vamos a eliminar los permisos de <code>INSERT</code> , <code>UPDATE</code> y <code>DELETE</code>, que tiene el usuario <code>user@localhost</code> sobre todas las tablas de la base de datos prestashop.</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-REVOKE">REVOKE</span> <span class="token keyword keyword-INSERT">INSERT</span><span class="token punctuation">,</span> <span class="token keyword keyword-UPDATE">UPDATE</span><span class="token punctuation">,</span> <span class="token keyword keyword-DELETE">DELETE</span> <span class="token keyword keyword-ON">ON</span> prestashop<span class="token punctuation">.</span><span class="token operator">*</span> <span class="token keyword keyword-FROM">FROM</span> <span class="token string">'user'</span><span class="token variable">@'localhost'</span><span class="token punctuation">;</span>
+FLUSH <span class="token keyword keyword-PRIVILEGES">PRIVILEGES</span>
+</code></pre><h3 id="creación-de-roles">Creación de roles </h3>
+<p>Los roles son una forma de agrupar permisos y asignarlos a un usuario. En lugar de asignar permisos a cada usuario individualmente, se pueden asignar a un rol y luego asignar el rol a los usuarios. Esto facilita la administración de permisos y la gestión de<br>
+usuarios.<br>
+La sintaxis para crear un rol es la siguiente:</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-CREATE">CREATE</span> ROLE nombre_rol<span class="token punctuation">;</span>
+</code></pre><p>Para asignar privilegios a un rol, se utilizará la sentencia <code>GRANT</code>:</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-GRANT">GRANT</span> privilegio1<span class="token punctuation">,</span> privilegio2<span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token keyword keyword-ON">ON</span> nombre_base_datos<span class="token punctuation">.</span>nombre_tabla <span class="token keyword keyword-TO">TO</span> nombre_rol<span class="token punctuation">;</span>
+</code></pre><p>Para asignar un rol a un usuario también se utiliza la sentencia <code>GRANT</code>:</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-GRANT">GRANT</span> nombre_rol <span class="token keyword keyword-TO">TO</span> <span class="token string">'nombre_usuario'</span><span class="token variable">@'host'</span><span class="token punctuation">;</span>
+</code></pre><div class="admonition example">
+<p class="admonition-title">Ejemplo 10</p>
+<p>En este ejemplo vamos a crear tres roles: <code>rol_lectura_escritura</code> , <code>rol_lectura</code> y <code>rol_escritura</code>.</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-CREATE">CREATE</span> ROLE rol_lectura_escritura<span class="token punctuation">,</span> rol_lectura<span class="token punctuation">;</span>
+<span class="token keyword keyword-CREATE">CREATE</span> ROLE rol_escritura<span class="token punctuation">;</span>
+</code></pre><p>A continuación, vamos a asignar permisos a los roles creados:</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-GRANT">GRANT</span> <span class="token keyword keyword-SELECT">SELECT</span><span class="token punctuation">,</span> <span class="token keyword keyword-INSERT">INSERT</span><span class="token punctuation">,</span> <span class="token keyword keyword-UPDATE">UPDATE</span><span class="token punctuation">,</span> <span class="token keyword keyword-DELETE">DELETE</span> <span class="token keyword keyword-ON">ON</span> prestashop<span class="token punctuation">.</span><span class="token operator">*</span> <span class="token keyword keyword-TO">TO</span> rol_lectura_escritura<span class="token punctuation">;</span>
+<span class="token keyword keyword-GRANT">GRANT</span> <span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-ON">ON</span> prestashop<span class="token punctuation">.</span><span class="token operator">*</span> <span class="token keyword keyword-TO">TO</span> rol_lectura<span class="token punctuation">;</span>
+<span class="token keyword keyword-GRANT">GRANT</span> <span class="token keyword keyword-INSERT">INSERT</span><span class="token punctuation">,</span> <span class="token keyword keyword-UPDATE">UPDATE</span><span class="token punctuation">,</span> <span class="token keyword keyword-DELETE">DELETE</span> <span class="token keyword keyword-ON">ON</span> prestashop<span class="token punctuation">.</span><span class="token operator">*</span> <span class="token keyword keyword-TO">TO</span> rol_escritura<span class="token punctuation">;</span>
+</code></pre><p>Por último, vamos a asignar los roles a los usuarios:</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-CREATE">CREATE</span> <span class="token keyword keyword-USER">USER</span> user1<span class="token variable">@localhost</span> IDENTIFIED <span class="token keyword keyword-BY">BY</span> <span class="token string">'passwd1'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-CREATE">CREATE</span> <span class="token keyword keyword-USER">USER</span> user2<span class="token variable">@localhost</span> IDENTIFIED <span class="token keyword keyword-BY">BY</span> <span class="token string">'passwd2'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-CREATE">CREATE</span> <span class="token keyword keyword-USER">USER</span> user3<span class="token variable">@localhost</span> IDENTIFIED <span class="token keyword keyword-BY">BY</span> <span class="token string">'passwd3'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-GRANT">GRANT</span> rol_lectura_escritura <span class="token keyword keyword-TO">TO</span> <span class="token string">'user1'</span><span class="token variable">@'localhost'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-GRANT">GRANT</span> rol_lectura <span class="token keyword keyword-TO">TO</span> <span class="token string">'user2'</span><span class="token variable">@'localhost'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-GRANT">GRANT</span> rol_escritura <span class="token keyword keyword-TO">TO</span> <span class="token string">'user3'</span><span class="token variable">@'localhost'</span><span class="token punctuation">;</span>
+</code></pre><p>Para eliminar un rol de un usuario <code>REVOKE nombre_rol FROM 'nombre_usuario'@'host';</code>.</p>
+<p>La sintaxis para eliminar un rol es la siguiente:</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-DROP">DROP</span> ROLE nombre_rol<span class="token punctuation">;</span>
+</code></pre></div>
 <h2 id="optimización-de-consultas">Optimización de consultas </h2>
+<p>Entender el orden de ejecución de las cláusulas SQL es fundamental para optimizar el rendimiento de las consultas. Aunque escribimos las consultas en un orden, el motor de base de datos las procesa en otro para mayor eficiencia.</p>
+<p><code>FROM</code> → <code>JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>ORDER BY</code> → <code>LIMIT</code></p>
+<ol>
+<li><code>FROM</code> : Primero se identifica la tabla o tablas de donde se obtendrán los datos. Aquí también se realizan las uniones (<code>JOIN</code>) si las hay.</li>
+<li><code>WHERE</code> : Se filtra la información de la(s) tabla(s) según las condiciones especificadas en la cláusula <code>WHERE</code> .</li>
+<li><code>GROUP BY</code> : Se agrupan las filas que tienen el mismo valor en la columna especificada.</li>
+<li><code>HAVING</code> : Se filtran los grupos resultantes del GROUP BY según las condiciones del <code>HAVING</code>.</li>
+<li><code>SELECT</code> : Se seleccionan las columnas y expresiones que se mostrarán en el resultado.</li>
+<li><code>ORDER BY</code>: Se ordenan las filas del resultado según la columna especificada.</li>
+<li><code>LIMIT</code> : Se limita el número de filas que se mostrarán en el resultado.</li>
+</ol>
+<p><strong>Algunos consejos que debes tener en cuenta a la hora de hacer consultas son:</strong></p>
+<ul>
+<li>Filtra antes con <code>WHERE</code> : Aplicar condiciones mediante <code>WHERE</code> permite reducir el número de filas que deben procesarse en operaciones posteriores, como <code>GROUP BY</code>. Además, el optimizador puede aprovechar estas condiciones para reducir los registros examinados durante las uniones entre tablas</li>
+<li>Preagregar datos antes de unirlos: Sabiendo que <code>FROM</code> y <code>JOIN</code> son las primeras cláusulas que se ejecutan, preagrupar los datos mediante subconsultas permite reducir el conjunto de datos antes del proceso de unión. Esto garantiza que se -procesen menos filas durante la unión.</li>
+<li>Optimizar <code>ORDER BY</code> con índices: Puesto que la cláusula <code>ORDER BY</code> es uno de los últimos pasos ejecutados, asegurarse de que las columnas ordenadas están indexadas acelerará el rendimiento de la consulta al ayudar a la base de datos a gestionar las operaciones de ordenación con mayor eficacia.</li>
+<li>Evitar <code>SELECT *</code> en las consultas de producción: La cláusula <code>SELECT</code> se ejecuta después de filtrar, agrupar y agregar, por lo que especificar sólo las columnas necesarias minimiza la cantidad de datos recuperados, reduciendo la sobrecarga innecesaria.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Ejemplo 11 Filtra antes con <code>WHERE</code></p>
+<p>Queremos contar cuántos productos de más de 100 € hay en cada categoría</p>
+<p>En lugar de</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> categoria<span class="token punctuation">,</span> <span class="token function">COUNT</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword keyword-AS">AS</span> total
+<span class="token keyword keyword-FROM">FROM</span> productos
+<span class="token keyword keyword-GROUP">GROUP</span> <span class="token keyword keyword-BY">BY</span> categoria<span class="token punctuation">,</span> precio
+<span class="token keyword keyword-HAVING">HAVING</span> precio <span class="token operator">&gt;</span> <span class="token number">100</span><span class="token punctuation">;</span>      
+</code></pre><p>Es más eficiente</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> categoria<span class="token punctuation">,</span> <span class="token function">COUNT</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword keyword-AS">AS</span> total
+<span class="token keyword keyword-FROM">FROM</span> productos
+<span class="token keyword keyword-WHERE">WHERE</span> precio <span class="token operator">&gt;</span> <span class="token number">100</span>
+<span class="token keyword keyword-GROUP">GROUP</span> <span class="token keyword keyword-BY">BY</span> categoria<span class="token punctuation">;</span>
+</code></pre><p>La segunda consulta utiliza <code>WHERE</code> para filtrar los productos antes de agruparlos, reduciendo el número de registros que debe procesar <code>GROUP BY</code>.</p>
+<p>Observación: Las consultas mostradas no devuelven exactamente el mismo resultado. Para que ambas consultas sean equivalentes, la primera tendría que realizar una agrupación adicional por categoría.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Ejemplo 12 Preagregar datos</p>
+<p>Queremos obtener el número de pedidos realizados por cada cliente.</p>
+<p>En lugar de</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> c<span class="token punctuation">.</span>nombre<span class="token punctuation">,</span> <span class="token function">COUNT</span><span class="token punctuation">(</span>p<span class="token punctuation">.</span>id_pedido<span class="token punctuation">)</span> <span class="token keyword keyword-AS">AS</span> total
+<span class="token keyword keyword-FROM">FROM</span> clientes c
+<span class="token keyword keyword-JOIN">JOIN</span> pedidos p <span class="token keyword keyword-ON">ON</span> c<span class="token punctuation">.</span>id_cliente <span class="token operator">=</span> p<span class="token punctuation">.</span>id_cliente
+<span class="token keyword keyword-GROUP">GROUP</span> <span class="token keyword keyword-BY">BY</span> c<span class="token punctuation">.</span>id_cliente<span class="token punctuation">,</span> c<span class="token punctuation">.</span>nombre<span class="token punctuation">;</span>    
+</code></pre><p>Es más eficiente</p>
+<pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> c<span class="token punctuation">.</span>nombre<span class="token punctuation">,</span> p<span class="token punctuation">.</span>total
+<span class="token keyword keyword-FROM">FROM</span> clientes c
+<span class="token keyword keyword-JOIN">JOIN</span> <span class="token punctuation">(</span><span class="token keyword keyword-SELECT">SELECT</span> id_cliente<span class="token punctuation">,</span> <span class="token function">COUNT</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword keyword-AS">AS</span> total
+      <span class="token keyword keyword-FROM">FROM</span> pedidos
+      <span class="token keyword keyword-GROUP">GROUP</span> <span class="token keyword keyword-BY">BY</span> id_cliente<span class="token punctuation">)</span> p 
+<span class="token keyword keyword-ON">ON</span> c<span class="token punctuation">.</span>id_cliente <span class="token operator">=</span> p<span class="token punctuation">.</span>id_cliente<span class="token punctuation">;</span>
+</code></pre><p>La segunda consulta agrupa primero los pedidos mediante una subconsulta, obteniendo una sola fila por cliente. De esta manera, el <code>JOIN</code> trabaja con menos filas, lo que puede mejorar el rendimiento cuando existen muchos pedidos.</p>
+</div>
 
       </div>
       
