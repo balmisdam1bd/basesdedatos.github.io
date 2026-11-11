@@ -276,6 +276,39 @@ code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-fami
   <a href="#white_check_mark-ejercicio-11" class="md-toc-link">✅ Ejercicio 11</a>
 </div>
 </details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="0">
+  <a href="#bloqueos" class="md-toc-link">Bloqueos</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="1">
+  <a href="#white_check_mark-ejercicio-12" class="md-toc-link">✅ Ejercicio 12</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="1">
+  <a href="#white_check_mark-ejercicio-13" class="md-toc-link">✅ Ejercicio 13</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="1">
+  <a href="#white_check_mark-ejercicio-14" class="md-toc-link">✅ Ejercicio 14</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="1">
+  <a href="#white_check_mark-ejercicio-15" class="md-toc-link">✅ Ejercicio 15</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="0">
+  <a href="#creación-de-usuarios-y-asignación-de-privilegios-y-roles" class="md-toc-link">Creación de usuarios y asignación de privilegios y roles</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="1">
+  <a href="#white_check_mark-ejercicio-16" class="md-toc-link">✅ Ejercicio 16</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="0">
+  <a href="#optimización-de-consultas" class="md-toc-link">Optimización de consultas</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="1">
+  <a href="#white_check_mark-ejercicio-17" class="md-toc-link">✅ Ejercicio 17</a>
+</div>
+</details>
 </div>
 <h2 id="transacciones">Transacciones </h2>
 <p>Realiza los siguientes ejercicios sobre la base de datos <strong>empresa</strong></p>
@@ -324,6 +357,34 @@ La empresa decide finalmente no aplicar el cambio: <strong>deshaz toda la transa
 <h3 id="white_check_mark-ejercicio-11">✅ Ejercicio 11 </h3>
 <p><strong>Confirmación y cancelación de operaciones.</strong> Sobre el pedido <strong>611</strong>, aumenta su total en <strong>10</strong> unidades monetarias dentro de una transacción y confírmalo con <code>COMMIT</code>. Intenta después deshacer el cambio con <code>ROLLBACK</code> y comprueba el resultado. A continuación, inicia una nueva transacción, aumenta de nuevo el total en <strong>10</strong>, pero esta vez ejecuta <code>ROLLBACK</code> <strong>antes</strong> de confirmar. ¿Cuál es la  diferencia entre ambos casos?.</p>
 </div> <!-- fin ejercicio -->
+<h2 id="bloqueos">Bloqueos </h2>
+<h3 id="white_check_mark-ejercicio-12">✅ Ejercicio 12 </h3>
+<p>Bloqueo exclusivo para actualizar el salario de un empleado.</p>
+<h3 id="white_check_mark-ejercicio-13">✅ Ejercicio 13 </h3>
+<p>Bloqueo compartido para consultar el salario de un empleado.</p>
+<h3 id="white_check_mark-ejercicio-14">✅ Ejercicio 14 </h3>
+<p>Bloqueo compartido para calcular el total de ventas para un cliente.</p>
+<h3 id="white_check_mark-ejercicio-15">✅ Ejercicio 15 </h3>
+<p>Bloqueo exclusivo para actualizar el total de ventas de una factura por la inserción de un nuevo producto.</p>
+<h2 id="creación-de-usuarios-y-asignación-de-privilegios-y-roles">Creación de usuarios y asignación de privilegios y roles </h2>
+<h3 id="white_check_mark-ejercicio-16">✅ Ejercicio 16 </h3>
+<ol>
+<li>Crea la base de datos EMPRESA</li>
+<li>Crea el usuario admin1 que tendrá todos los privilegios sobre la base de datos<br>
+EMPRESA y podrá asignar permisos a otros usuarios. Su contraseña será 'admin1' y<br>
+solo se podrá conectar desde la máquina local.</li>
+<li>Crea un usuario denominado u_remoto que tenfo todos los privilegios y que pueda<br>
+conectarse desde cualquier máquina. Contraseña u_remoto .</li>
+<li>Crea el usuario u_read que tenga permisos de solo lectura sobre EMPRESA y que<br>
+pueda conectarse desde cualquier máquina.</li>
+<li>Vuelve a crear el usuario u_read pero ahora con todos los privilegios sobre EMPRESA .</li>
+<li>Quitale los privilegios CREATE , DROP , INSERT , DELETE y UPDATE al usuario u_read .</li>
+<li>Muestra un listado de todos los usuarios que has creado.</li>
+<li>Muestra los permisos que tiene el usuario u_read .</li>
+<li>Elimina el usuario admin1 , u_remoto y u_read .</li>
+</ol>
+<h2 id="optimización-de-consultas">Optimización de consultas </h2>
+<h3 id="white_check_mark-ejercicio-17">✅ Ejercicio 17 </h3>
 
       </div>
       
