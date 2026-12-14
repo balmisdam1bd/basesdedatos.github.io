@@ -1,0 +1,532 @@
+<!DOCTYPE html><html><head>
+      <title>Actividades BBDD</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      @import url(https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css);
+code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview pre[data-line]{position:relative;padding:1em 0 1em 3em!important}.markdown-preview pre[data-line]>code{position:relative;z-index:1}.markdown-preview pre[data-line] .line-numbers-rows{z-index:1}.markdown-preview pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;pointer-events:none;display:block;width:100%}.markdown-preview pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:var(--line-highlight-background,linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0)));line-height:inherit;white-space:pre}.markdown-preview pre[data-line] .line-highlight:before,.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none}.markdown-preview pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-details{margin:0;padding:0;border:none}.markdown-preview .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}.markdown-preview .md-toc summary.md-toc-link-wrapper{cursor:pointer;list-style-position:outside}.markdown-preview .md-toc summary.md-toc-link-wrapper::marker{font-size:.85em}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='0']{margin-left:12px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='1']{margin-left:28px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='2']{margin-left:44px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='3']{margin-left:60px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='4']{margin-left:76px}.markdown-preview .md-toc .md-toc-link-wrapper[data-level='5']{margin-left:80px}.markdown-preview a.tag,.markdown-preview a.tag:active,.markdown-preview a.tag:link,.markdown-preview a.tag:visited,.markdown-preview span.tag:not(.token){display:inline-block;background-color:var(--vscode-badge-background,rgba(127,127,127,.18));color:var(--vscode-badge-foreground,currentColor);border-radius:2em;font-size:.85em;font-weight:500;padding:.05em .55em;line-height:1.5;white-space:nowrap;text-decoration:none;text-shadow:none;box-shadow:none;transition:background-color .12s ease,opacity .12s ease}.markdown-preview a.tag{cursor:pointer}.markdown-preview a.tag:focus,.markdown-preview a.tag:hover{background-color:var(--vscode-badge-background,rgba(127,127,127,.32));color:var(--vscode-badge-foreground,currentColor);opacity:.85;text-decoration:none;outline:0}.markdown-preview .wikilink-embed-content{border-left:3px solid var(--vscode-textBlockQuote-border,rgba(128,128,128,.3));background:var(--vscode-textBlockQuote-background,rgba(128,128,128,.05));margin:.5em 0;padding:.5em .75em;border-radius:0 3px 3px 0}.markdown-preview .wikilink-embed-content.wikilink-embed-error{border-left-color:var(--vscode-errorForeground,#cf222e);color:var(--vscode-errorForeground,#cf222e);font-style:italic;opacity:.8}.markdown-preview .wikilink-embed-content h1:first-child,.markdown-preview .wikilink-embed-content h2:first-child,.markdown-preview .wikilink-embed-content h3:first-child,.markdown-preview .wikilink-embed-content h4:first-child,.markdown-preview .wikilink-embed-content h5:first-child,.markdown-preview .wikilink-embed-content h6:first-child{margin-top:.25em}.markdown-preview .wikilink-embed-content .wikilink-embed-content{margin:.25em 0;padding:.25em .5em}.markdown-preview .block-id{display:none}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}.scrollbar-style::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));border:4px solid var(--vscode-scrollbarSlider-background,rgba(150,150,150,.66));background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb:hover{background-color:var(--vscode-scrollbarSlider-hoverBackground,rgba(120,120,120,.66))}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-details{margin:0;padding:0;border:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc ol.md-toc-ol{margin:0;padding-left:1.6em}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='0']{padding-left:0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='1']{padding-left:16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='2']{padding-left:32px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='3']{padding-left:48px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='4']{padding-left:64px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper[data-level='5']{padding-left:80px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}:where(html:has(>body[data-preview-theme=dark])){--pele-bg:#100f0f;--pele-fg:#cecdc3;--pele-muted:#878580;--pele-line:#cecdc3;--pele-surface:#1c1b1a;--pele-surface-alt:#282726;--pele-border:#403e3c;--pele-accent:#4385be;--pele-critical:#d14d41}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/catamaran/v28/o-0bIpQoyXQa2RxT7-5B6Ryxs2E_6n1iPHjd5a7dvg.ttf) format('truetype');
+}
+@page a4landscape {
+  size: A4 landscape;
+  margin: 1cm;
+}
+@page a4portrait {
+  size: A4 portrait;
+  margin: 1cm 1cm 2.5cm 1cm;
+}
+.markdown-preview.markdown-preview .landscape {
+  page: a4landscape;
+}
+.markdown-preview.markdown-preview .portrait {
+  page: a4portrait;
+}
+.markdown-preview.markdown-preview .box_bg_lightgray {
+  background-color: #f5f5f5;
+  border: 2px solid #969696;
+  padding: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .box_bg_lightgreen {
+  background-color: #f5faf5;
+  border: 2px solid #969b96;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  box-shadow: 0 0 7px 0 rgba(78, 120, 158, 0.1);
+}
+.markdown-preview.markdown-preview .salida_consola {
+  background-color: #000000;
+  color: aquamarine;
+  border: 3px solid slategrey;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  box-shadow: 3px 3px 6px 0 slategrey;
+  font-family: "Lucida Console", Courier, monospace;
+  font-size: 0.8rem;
+}
+.markdown-preview.markdown-preview .contenedor {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto 30px auto;
+}
+.markdown-preview.markdown-preview .fondo {
+  background: url(https://balmisdigigs.github.io/digitalizacion.github.io/imagenes/fondos/quote.png);
+  background-size: cover;
+  width: 75%;
+  height: 160px;
+  border-radius: 10px;
+  position: relative;
+}
+.markdown-preview.markdown-preview .cita {
+  font-family: Arial;
+  font-style: italic;
+  font-weight: 600;
+  text-align: justify;
+  line-height: 1.5rem;
+  opacity: 0.6;
+  color: white;
+  padding: 5rem;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  font-size: 1.3rem;
+  transform: translate(-50%, -50%);
+}
+.markdown-preview.markdown-preview .abre_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-left: 30px;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, -15%);
+}
+.markdown-preview.markdown-preview .cierra_comilla {
+  font-family: "Catamaran";
+  font-weight: 600;
+  color: white;
+  padding-right: 30px;
+  right: 0%;
+  position: absolute;
+  font-size: 6rem;
+  transform: translate(0%, 55%);
+}
+.markdown-preview.markdown-preview .autor {
+  font-family: Arial;
+  color: white;
+  margin: 0px;
+  padding-left: 30px;
+  position: absolute;
+  top: 83%;
+  font-size: 1rem;
+}
+.markdown-preview.markdown-preview .flotante {
+  display: flex;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: center;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview .flotante_izq {
+  margin-right: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_izq {
+    width: auto;
+  }
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: 100%;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .flotante_der {
+    width: auto;
+  }
+}
+.markdown-preview.markdown-preview .galeria_imagenes {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+@media (max-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: column;
+  }
+}
+@media (min-width: 550px) {
+  .markdown-preview.markdown-preview .galeria_imagenes {
+    flex-direction: row;
+  }
+}
+.markdown-preview.markdown-preview .code-block-wrapper {
+  position: relative;
+  margin: 16px 0;
+}
+.markdown-preview.markdown-preview .copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 6px 12px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+  opacity: 0;
+  transition: opacity 0.3s, background-color 0.2s;
+  z-index: 10;
+}
+.markdown-preview.markdown-preview .code-block-wrapper:hover .copy-button {
+  opacity: 1;
+}
+.markdown-preview.markdown-preview .copy-button:hover {
+  background-color: #1976D2;
+}
+.markdown-preview.markdown-preview .copy-button:active {
+  background-color: #0D47A1;
+}
+.markdown-preview.markdown-preview .copy-button.copied {
+  background-color: #4CAF50;
+}
+.markdown-preview.markdown-preview .copy-button.copied::after {
+  content: ' ✓';
+}
+
+      </style>
+      
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<div class="md-toc">
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="0">
+  <a href="#consultas-con-subconsultas" class="md-toc-link">Consultas con subconsultas</a>
+</summary>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#subconsultas-en-where-con-operadores-de-comparación" class="md-toc-link">Subconsultas en <code>WHERE</code> con operadores de comparación</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-1" class="md-toc-link">✅ Ejercicio 1</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-2" class="md-toc-link">✅ Ejercicio 2</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-3" class="md-toc-link">✅ Ejercicio 3</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-4" class="md-toc-link">✅ Ejercicio 4</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#subconsultas-en-where-con-los-operadores-in-y-not-in" class="md-toc-link">Subconsultas en <code>WHERE</code> con los operadores <code>IN</code> y <code>NOT IN</code></a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-5" class="md-toc-link">✅ Ejercicio 5</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-6" class="md-toc-link">✅ Ejercicio 6</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-7" class="md-toc-link">✅ Ejercicio 7</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#subconsultas-en-where-con-los-operadores-exists-y-not-exists" class="md-toc-link">Subconsultas en <code>WHERE</code> con los operadores <code>EXISTS</code> y <code>NOT EXISTS</code></a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-8" class="md-toc-link">✅ Ejercicio 8</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-9" class="md-toc-link">✅ Ejercicio 9</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-10" class="md-toc-link">✅ Ejercicio 10</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-11" class="md-toc-link">✅ Ejercicio 11</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#subconsultas-en-from" class="md-toc-link">Subconsultas en <code>FROM</code></a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-12" class="md-toc-link">✅ Ejercicio 12</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-13" class="md-toc-link">✅ Ejercicio 13</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-14" class="md-toc-link">✅ Ejercicio 14</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#consultas-de-consolidación" class="md-toc-link">Consultas de consolidación</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-15" class="md-toc-link">✅ Ejercicio 15</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-16" class="md-toc-link">✅ Ejercicio 16</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-17" class="md-toc-link">✅ Ejercicio 17</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-18" class="md-toc-link">✅ Ejercicio 18</a>
+</div>
+</details>
+<details open="" class="md-toc-details">
+<summary class="md-toc-link-wrapper" data-level="1">
+  <a href="#consultas-variadas-de-repaso" class="md-toc-link">Consultas variadas de repaso</a>
+</summary>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-19" class="md-toc-link">✅ Ejercicio 19</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-20" class="md-toc-link">✅ Ejercicio 20</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-21" class="md-toc-link">✅ Ejercicio 21</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-22" class="md-toc-link">✅ Ejercicio 22</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-23" class="md-toc-link">✅ Ejercicio 23</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-24" class="md-toc-link">✅ Ejercicio 24</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-25" class="md-toc-link">✅ Ejercicio 25</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-26" class="md-toc-link">✅ Ejercicio 26</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-27" class="md-toc-link">✅ Ejercicio 27</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-28" class="md-toc-link">✅ Ejercicio 28</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-29" class="md-toc-link">✅ Ejercicio 29</a>
+</div>
+<div class="md-toc-link-wrapper" data-level="2">
+  <a href="#white_check_mark-ejercicio-30" class="md-toc-link">✅ Ejercicio 30</a>
+</div>
+</details>
+</details>
+</div>
+<h1 id="consultas-con-subconsultas">Consultas con subconsultas </h1>
+<p><img src="./img/subconsultas.png" alt="Consultas con subconsultas" style="display:block; margin:0 auto; width:75%;max-width:450px;"></p>
+<p>Realizad las siguientes consultas sobre la base de datos de la NBA utilizando, necesariamente, subconsultas.</p>
+<h2 id="subconsultas-en-where-con-operadores-de-comparación">Subconsultas en <code>WHERE</code> con operadores de comparación </h2>
+<p><img src="./img/subconsultaCOMPARACION.png" alt="Subconsultas en WHERE con operadores de comparación" style="display:block; margin:0 auto; width:75%;max-width:450px;"></p>
+<p>Utilizad subconsultas que devuelvan un único valor, de manera que su resultado pueda utilizarse en una condición de comparación de la consulta principal.</p>
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-1">✅ Ejercicio 1 </h3>
+<p>Mostrar el nombre y el peso de los jugadores cuyo peso sea superior al peso medio de todos los jugadores de la NBA (<strong><code>Nombre</code></strong>, <strong><code>Peso</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-2">✅ Ejercicio 2 </h3>
+<p>Mostrar el nombre del jugador o jugadores de mayor altura de la NBA (<strong><code>Nombre</code></strong>). Utilizad la función <em><strong>heightToInch</strong></em>.</p>
+<blockquote>
+<p>📌 La función <em><strong>heightToInch</strong></em> está incluida en la base de datos de la NBA.</p>
+</blockquote>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-3">✅ Ejercicio 3 </h3>
+<p>Mostrar el nombre y el peso de los jugadores cuyo peso sea superior al del jugador español de mayor peso (<strong><code>Nombre</code></strong>, <strong><code>Peso</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-4">✅ Ejercicio 4 </h3>
+<p>Mostrar la ciudad del equipo al que pertenece el jugador de mayor altura de la NBA. Si hay varios jugadores con la misma altura máxima, mostrar sus ciudades sin repetirlas (<strong><code>Ciudad</code></strong>). Utilizad la función <em><strong>heightToInch</strong></em>.</p>
+</div> <!-- fin ejercicio -->
+<h2 id="subconsultas-en-where-con-los-operadores-in-y-not-in">Subconsultas en <code>WHERE</code> con los operadores <code>IN</code> y <code>NOT IN</code> </h2>
+<p><img src="./img/subconsultaIN.png" alt="Subconsultas en WHERE con los operadores IN y NOT IN" style="display:block; margin:0 auto; width:75%;max-width:450px;"></p>
+<p>Utilizad subconsultas que devuelvan un conjunto de valores y comprobad si un determinado valor pertenece o no a dicho conjunto.</p>
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-5">✅ Ejercicio 5 </h3>
+<p>Mostrar los nombres de los jugadores que pertenecen a equipos de la división <em>SouthEast</em> (<strong><code>Nombre</code></strong>).</p>
+<p>Realizad también esta consulta mediante un cruce de tablas con <code>WHERE</code>, sin utilizar subconsultas, y comprobad que se obtienen los mismos resultados.</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-6">✅ Ejercicio 6 </h3>
+<p>Mostrar el código y el nombre de los jugadores que anotaron una media superior a 20 puntos por partido en la temporada 07/08 (<strong><code>codigo</code></strong>, <strong><code>Nombre</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-7">✅ Ejercicio 7 </h3>
+<p>Mostrar el código y el nombre de los jugadores que tienen estadísticas registradas en la temporada 07/08, pero no en la temporada 06/07. Utilizad los operadores <code>IN</code> y <code>NOT IN</code> (<strong><code>codigo</code></strong>, <strong><code>Nombre</code></strong>).</p>
+<blockquote>
+<p>📌 Al utilizar <code>NOT IN</code>, tened en cuenta que la presencia de valores <code>NULL</code> en el resultado de la subconsulta puede afectar al resultado de la consulta principal.</p>
+</blockquote>
+</div> <!-- fin ejercicio -->
+<h2 id="subconsultas-en-where-con-los-operadores-exists-y-not-exists">Subconsultas en <code>WHERE</code> con los operadores <code>EXISTS</code> y <code>NOT EXISTS</code> </h2>
+<p><img src="./img/subconsultaExists.png" alt="Subconsultas en WHERE con los operadores IN y NOT IN" style="display:block; margin:0 auto; width:75%;max-width:450px;"></p>
+<p>Utilizad subconsultas para comprobar si existen o no registros que cumplan determinadas condiciones. Prestad especial atención a las condiciones que relacionan la subconsulta con la consulta principal.</p>
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-8">✅ Ejercicio 8 </h3>
+<p>Mostrar las divisiones de la NBA en las que hay algún jugador español asignado a uno de sus equipos, sin repetir divisiones. Utilizad <code>EXISTS</code> (<strong><code>Division</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-9">✅ Ejercicio 9 </h3>
+<p>Mostrar el nombre de los equipos que <strong>no</strong> tienen ningún jugador español asignado. Utilizad <code>NOT EXISTS</code> (<strong><code>Nombre</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-10">✅ Ejercicio 10 </h3>
+<p>Mostrar el nombre de los equipos que ganaron al menos un partido como visitantes durante la temporada 98/99, obteniendo más de 120 puntos en dicho partido. Utilizad <code>EXISTS</code> (<strong><code>Nombre</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-11">✅ Ejercicio 11 </h3>
+<p>Mostrar el código y el nombre de los jugadores que no tienen estadísticas registradas en la temporada 98/99. Utilizad <code>NOT EXISTS</code> (<strong><code>codigo</code></strong>, <strong><code>Nombre</code></strong>).</p>
+<p>Realizad también esta consulta mediante <code>LEFT JOIN</code> e <code>IS NULL</code> y comprobad que se obtienen los mismos resultados.</p>
+</div> <!-- fin ejercicio -->
+<h2 id="subconsultas-en-from">Subconsultas en <code>FROM</code> </h2>
+<p><img src="./img/subconsultaFROM.png" alt="Subconsultas en WHERE con los operadores IN y NOT IN" style="display:block; margin:0 auto; width:75%;max-width:450px;"></p>
+<p>Utilizad el resultado de una subconsulta como si fuera una tabla en la cláusula <code>FROM</code> de la consulta principal.</p>
+<blockquote>
+<p>📌 Recordad que las subconsultas utilizadas en <code>FROM</code> deben tener un alias.</p>
+</blockquote>
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-12">✅ Ejercicio 12 </h3>
+<p>Mostrar el nombre de los jugadores y el nombre de su equipo, para aquellos jugadores asignados a equipos de la conferencia Este (<em>East</em>). Utilizad una subconsulta en <code>FROM</code> que obtenga los equipos de dicha conferencia (<strong><code>Nombre</code></strong>, <strong><code>Nombre_equipo</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-13">✅ Ejercicio 13 </h3>
+<p>Calcular la media del número de jugadores asignados por equipo, teniendo en cuenta únicamente los equipos que tienen algún jugador asignado (<strong><code>MediaJugadores</code></strong>).</p>
+<p>Utilizad una subconsulta en <code>FROM</code> para obtener previamente el número de jugadores asignados a cada equipo.</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-14">✅ Ejercicio 14 </h3>
+<p>Mostrar el nombre de los jugadores cuya media de puntos por partido en una temporada sea superior a la media de puntos por partido de todos los registros de estadísticas de esa misma temporada (<strong><code>Nombre</code></strong>, <strong><code>temporada</code></strong>, <strong><code>Puntos_por_partido</code></strong>, <strong><code>MediaTemporada</code></strong>).</p>
+<p>Utilizad una subconsulta en <code>FROM</code> para calcular previamente la media de puntos por partido de cada temporada.</p>
+</div> <!-- fin ejercicio -->
+<h2 id="consultas-de-consolidación">Consultas de consolidación </h2>
+<p>Realizad las siguientes consultas utilizando el tipo de subconsulta que se indica en cada ejercicio.</p>
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-15">✅ Ejercicio 15 </h3>
+<p>Mostrar el nombre y la altura de los jugadores cuya altura sea superior a la altura media de todos los jugadores de la NBA. Utilizad una subconsulta con un operador de comparación y la función <em><strong>heightToInch</strong></em> (<strong><code>Nombre</code></strong>, <strong><code>Altura</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-16">✅ Ejercicio 16 </h3>
+<p>Mostrar el nombre de los jugadores que tuvieron una media superior a 8 rebotes por partido en la temporada 06/07. Utilizad el operador <code>IN</code> (<strong><code>Nombre</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-17">✅ Ejercicio 17 </h3>
+<p>Mostrar el código y el nombre de los jugadores que tienen al menos una temporada en la que su media de puntos por partido fue superior a 25. Utilizad el operador <code>EXISTS</code> (<strong><code>codigo</code></strong>, <strong><code>Nombre</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-18">✅ Ejercicio 18 </h3>
+<p>Mostrar el nombre de los equipos cuyo peso medio de los jugadores asignados es superior a 230 libras, junto con dicho peso medio. Utilizad una subconsulta en <code>FROM</code> (<strong><code>Nombre_equipo</code></strong>, <strong><code>PesoMedio</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<h2 id="consultas-variadas-de-repaso">Consultas variadas de repaso </h2>
+<p>Realizad las siguientes consultas sobre la base de datos de la NBA utilizando necesariamente subconsultas. En este apartado se combinan los contenidos trabajados anteriormente. Identificad en cada caso el tipo de subconsulta más adecuado para resolver el ejercicio.</p>
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-19">✅ Ejercicio 19 </h3>
+<p>Mostrar el nombre y el peso del jugador o jugadores de menor peso de los Lakers (<strong><code>Nombre</code></strong>, <strong><code>Peso</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-20">✅ Ejercicio 20 </h3>
+<p>Mostrar el nombre de los jugadores que pertenecen a equipos de la ciudad de Los Angeles y el nombre de su equipo (<strong><code>Nombre</code></strong>, <strong><code>Nombre_equipo</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-21">✅ Ejercicio 21 </h3>
+<p>Mostrar el nombre de los equipos que tienen algún jugador cuyo peso es superior a 280 libras (<strong><code>Nombre</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-22">✅ Ejercicio 22 </h3>
+<p>Mostrar el nombre de los equipos que tienen al menos 15 jugadores asignados y el número de jugadores de cada uno de ellos (<strong><code>Nombre_equipo</code></strong>, <strong><code>NumJugadores</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-23">✅ Ejercicio 23 </h3>
+<p>Mostrar el nombre y la media de rebotes por partido de los jugadores que, en la temporada 07/08, superaron la media de rebotes por partido de todos los registros de estadísticas de esa temporada (<strong><code>Nombre</code></strong>, <strong><code>Rebotes_por_partido</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-24">✅ Ejercicio 24 </h3>
+<p>Mostrar el código y el nombre de los jugadores que no tienen estadísticas registradas en la temporada 07/08 (<strong><code>codigo</code></strong>, <strong><code>Nombre</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-25">✅ Ejercicio 25 </h3>
+<p>Mostrar el nombre de los equipos que no tienen ningún jugador de procedencia francesa (<em>France</em>) (<strong><code>Nombre</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-26">✅ Ejercicio 26 </h3>
+<p>Mostrar las temporadas en las que la media de puntos por partido de todos los registros de estadísticas es superior a 10, junto con dicha media (<strong><code>temporada</code></strong>, <strong><code>MediaPuntos</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-27">✅ Ejercicio 27 </h3>
+<p>Mostrar el nombre del jugador o jugadores con la mayor media de puntos por partido en la temporada 07/08, junto con dicha media (<strong><code>Nombre</code></strong>, <strong><code>Puntos_por_partido</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-28">✅ Ejercicio 28 </h3>
+<p>Mostrar el código y el nombre de los jugadores que tienen estadísticas registradas tanto en la temporada 06/07 como en la temporada 07/08 (<strong><code>codigo</code></strong>, <strong><code>Nombre</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-29">✅ Ejercicio 29 </h3>
+<p>Mostrar el nombre de los jugadores que tienen registradas al menos 10 asistencias de media por partido en la temporada 07/08 (<strong><code>Nombre</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+<div class="ejercicio">
+<h3 id="white_check_mark-ejercicio-30">✅ Ejercicio 30 </h3>
+<p>Calcular la media del número de temporadas con estadísticas registradas por jugador, teniendo en cuenta únicamente los jugadores que tienen alguna estadística registrada (<strong><code>MediaTemporadas</code></strong>).</p>
+</div> <!-- fin ejercicio -->
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
