@@ -349,55 +349,55 @@ code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-fami
 la claridad del código en general.<br>
 Denominaremos <em>Listado</em> al resultado ofrecido por la Base de Datos al ejecutar una instrucción <strong><code>SELECT</code></strong>.</p>
 <h3 id="consultas-básicas">Consultas básicas </h3>
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-1">✅ Ejercicio 1 </h4>
 <p>Listado con el nombre (<strong><code>Nombre</code></strong>) y código (<strong><code>CodigoProducto</code></strong>) de los productos.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> Nombre<span class="token punctuation">,</span> CodigoProducto
 <span class="token keyword keyword-FROM">FROM</span> productos<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-2">✅ Ejercicio 2 </h4>
 <p>Listado del nombre (<strong><code>Nombre</code></strong>) y stock (<strong><code>CantidadEnStock</code></strong>) de los productos.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> Nombre<span class="token punctuation">,</span> CantidadEnStock
 <span class="token keyword keyword-FROM">FROM</span> productos<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-3">✅ Ejercicio 3 </h4>
 <p>Obtener un listado con el código del producto (<strong><code>CodigoProducto</code></strong>), el precio de venta (<strong><code>PrecioVenta</code></strong>), el stock (<strong><code>CantidadEnStock</code></strong>) y el valor de todo el stock de cada producto (<strong><code>ValorProducto</code></strong> = <strong><code>Precio</code></strong> * <strong><code>Stock</code></strong>).</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoProducto<span class="token punctuation">,</span> PrecioVenta<span class="token punctuation">,</span> CantidadEnStock<span class="token punctuation">,</span> PrecioVenta <span class="token operator">*</span> CantidadEnStock <span class="token keyword keyword-AS">AS</span> ValorProducto
 <span class="token keyword keyword-FROM">FROM</span> productos<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-4">✅ Ejercicio 4 </h4>
 <p>Obtener un listado con el código del producto (<strong><code>CodigoProducto</code></strong>), el nombre (<strong><code>Nombre</code></strong>), el precio de venta (<strong><code>PrecioVenta</code></strong>), el precio de coste (<strong><code>PrecioProveedor</code></strong>), y el beneficio de cada unidad de producto (<strong><code>Beneficio</code></strong> = <strong><code>PrecioVenta</code></strong> - <strong><code>PrecioProveedor</code></strong>).</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoProducto<span class="token punctuation">,</span> Nombre<span class="token punctuation">,</span> PrecioVenta<span class="token punctuation">,</span> PrecioProveedor<span class="token punctuation">,</span> PrecioVenta <span class="token operator">-</span> PrecioProveedor <span class="token keyword keyword-AS">AS</span> Beneficio
 <span class="token keyword keyword-FROM">FROM</span> productos<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-5">✅ Ejercicio 5 </h4>
 <p>Listado de todos los proveedores de productos (<strong><code>Proveedor</code></strong>). Recuerda no reptir los resultados.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> Proveedor
 <span class="token keyword keyword-FROM">FROM</span> productos<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-6">✅ Ejercicio 6 </h4>
 <p>Listado de todos los puestos de trabajo (<strong><code>empleados.Puesto</code></strong>). Recuerda no repetir resultados.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> empleados<span class="token punctuation">.</span>Puesto
 <span class="token keyword keyword-FROM">FROM</span> empleados<span class="token punctuation">;</span>
@@ -407,48 +407,48 @@ Denominaremos <em>Listado</em> al resultado ofrecido por la Base de Datos al eje
 <span class="token keyword keyword-FROM">FROM</span> empleados<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-7">✅ Ejercicio 7 </h4>
 <p>Listado de oficinas con su código (<strong><code>CodigoOficina</code></strong>), ciudad (<strong><code>Ciudad</code></strong>) y país (<strong><code>Pais</code></strong>).</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoOficina<span class="token punctuation">,</span> Ciudad<span class="token punctuation">,</span> Pais
 <span class="token keyword keyword-FROM">FROM</span> oficinas<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-8">✅ Ejercicio 8 </h4>
 <p>Listado de oficinas del país <em>España</em>, su código (<strong><code>CodigoOficina</code></strong>), ciudad (<strong><code>Ciudad</code></strong>), región (<strong><code>Region</code></strong>) y país (<strong><code>Pais</code></strong>).</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoOficina<span class="token punctuation">,</span> Ciudad<span class="token punctuation">,</span> Region<span class="token punctuation">,</span> Pais
 <span class="token keyword keyword-FROM">FROM</span> oficinas
 <span class="token keyword keyword-WHERE">WHERE</span> Pais <span class="token operator">=</span> <span class="token string">'España'</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-9">✅ Ejercicio 9 </h4>
 <p>Listado de pagos con importe de euros (<strong><code>Cantidad</code></strong>) superior a 4000€ mostrando la forma de pago (<strong><code>FormaPago</code></strong>), fecha de pago (<strong><code>FechaPago</code></strong>) y el importe (<strong><code>Cantidad</code></strong>).</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> FormaPago<span class="token punctuation">,</span> FechaPago<span class="token punctuation">,</span> Cantidad
 <span class="token keyword keyword-FROM">FROM</span> pagos
 <span class="token keyword keyword-WHERE">WHERE</span> Cantidad <span class="token operator">&gt;</span> <span class="token number">4000</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-10">✅ Ejercicio 10 </h4>
 <p>Listado de las formas de pago utilizadas en los pagos (<strong><code>FormaPago</code></strong>).</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> FormaPago
 <span class="token keyword keyword-FROM">FROM</span> pagos<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-11">✅ Ejercicio 11 </h4>
 <p>Listado de pagos con importe de euros (<strong><code>Cantidad</code></strong>) inferior a 10000€ y pagado con <em>PayPal</em> (<strong><code>FormaPago</code></strong>), mostrando el identificador de la transacción (<strong><code>IDTransaccion</code></strong>), la forma de pago (<strong><code>FormaPago</code></strong>), fecha de pago (<strong><code>FechaPago</code></strong>) y el importe (<strong><code>Cantidad</code></strong>). Ordena el resultado por fecha de pago descendentemente.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> IDTransaccion<span class="token punctuation">,</span> FormaPago<span class="token punctuation">,</span> FechaPago<span class="token punctuation">,</span> Cantidad
 <span class="token keyword keyword-FROM">FROM</span> pagos
@@ -456,20 +456,20 @@ Denominaremos <em>Listado</em> al resultado ofrecido por la Base de Datos al eje
 <span class="token keyword keyword-ORDER">ORDER</span> <span class="token keyword keyword-BY">BY</span> FechaPago <span class="token keyword keyword-DESC">DESC</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-12">✅ Ejercicio 12 </h4>
 <p>Atendiendo al beneficio obtenido en cada producto como <strong><code>Beneficio</code></strong> = <strong><code>PrecioVenta</code></strong> – <strong><code>PrecioProveedor</code></strong>, obtener los productos cuyo beneficio sea mayor de 8€ y el stock mayor de 80 unidades. Mostrar los campos <strong><code>CodigoProducto</code></strong>, <strong><code>Nombre</code></strong>, <strong><code>Gama</code></strong>, <strong><code>CantidadEnStock</code></strong>, <strong><code>PrecioVenta</code></strong> y <strong><code>PrecioProveedor</code></strong>.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoProducto<span class="token punctuation">,</span> Nombre<span class="token punctuation">,</span> Gama<span class="token punctuation">,</span> CantidadEnStock<span class="token punctuation">,</span> PrecioVenta<span class="token punctuation">,</span> PrecioProveedor
 <span class="token keyword keyword-FROM">FROM</span> productos
 <span class="token keyword keyword-WHERE">WHERE</span> <span class="token punctuation">(</span>PrecioVenta <span class="token operator">-</span> PrecioProveedor<span class="token punctuation">)</span> <span class="token operator">&gt;</span> <span class="token number">8</span> <span class="token operator">AND</span> CantidadEnStock <span class="token operator">&gt;</span> <span class="token number">80</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-13">✅ Ejercicio 13 </h4>
 <p>Mostrar los productos cuyo precio de venta esté entre 80€ y 100€. Mostrar los campos <strong><code>CodigoProducto</code></strong>, <strong><code>Nombre</code></strong>, <strong><code>Gama</code></strong>, <strong><code>CantidadEnStock</code></strong>, <strong><code>PrecioVenta</code></strong> y <strong><code>PrecioProveedor</code></strong>.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoProducto<span class="token punctuation">,</span> Nombre<span class="token punctuation">,</span> Gama<span class="token punctuation">,</span> CantidadEnStock<span class="token punctuation">,</span> PrecioVenta<span class="token punctuation">,</span> PrecioProveedor
 <span class="token keyword keyword-FROM">FROM</span> productos
@@ -481,20 +481,20 @@ Denominaremos <em>Listado</em> al resultado ofrecido por la Base de Datos al eje
 <span class="token keyword keyword-WHERE">WHERE</span> PrecioVenta <span class="token operator">&gt;=</span> <span class="token number">80</span> <span class="token operator">AND</span> PrecioVenta <span class="token operator">&lt;=</span> <span class="token number">100</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-14">✅ Ejercicio 14 </h4>
 <p>Listado de los empleados mostrando su nombre (<strong><code>Nombre</code></strong>), primer apellido (<strong><code>Apellido1</code></strong>) y segundo apellido (<strong><code>Apellido2</code></strong>) ordenado por primer apellido alfabéticamente.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> Nombre<span class="token punctuation">,</span> Apellido1<span class="token punctuation">,</span> Apellido2
 <span class="token keyword keyword-FROM">FROM</span> empleados
 <span class="token keyword keyword-ORDER">ORDER</span> <span class="token keyword keyword-BY">BY</span> Apellido1<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-15">✅ Ejercicio 15 </h4>
 <p>Listado de los empleados cuya extensión (<strong><code>Extension</code></strong>) teléfonica es el <em>2519</em>. Mostrar su nombre (<strong><code>Nombre</code></strong>), primer apellido (<strong><code>Apellido1</code></strong>), segundo apellido (<strong><code>Apellido2</code></strong>) y extensión telefónica (<strong><code>Extension</code></strong>), ordenando el resultado por el nombre de forma descendente.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> Nombre<span class="token punctuation">,</span> Apellido1<span class="token punctuation">,</span> Apellido2<span class="token punctuation">,</span> Extension
 <span class="token keyword keyword-FROM">FROM</span> empleados
@@ -502,10 +502,10 @@ Denominaremos <em>Listado</em> al resultado ofrecido por la Base de Datos al eje
 <span class="token keyword keyword-ORDER">ORDER</span> <span class="token keyword keyword-BY">BY</span> Nombre <span class="token keyword keyword-DESC">DESC</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-16">✅ Ejercicio 16 </h4>
 <p>Listado de los productos de la gama <em>Frutales</em> ordenado por el Beneficio (PrecioVenta – PrecioProveedor) de cada unidad de forma descendente, es decir, de más beneficio a menos, y luego por el nombre. Mostrar los campos <strong><code>CodigoProducto</code></strong>, <strong><code>Nombre</code></strong>, <strong><code>Gama</code></strong>, <strong><code>PrecioVenta</code></strong>, <strong><code>PrecioProveedor</code></strong>, <strong><code>Beneficio</code></strong>.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoProducto<span class="token punctuation">,</span> Nombre<span class="token punctuation">,</span> Gama<span class="token punctuation">,</span> PrecioVenta<span class="token punctuation">,</span> PrecioProveedor<span class="token punctuation">,</span> PrecioVenta <span class="token operator">-</span> PrecioProveedor <span class="token keyword keyword-AS">AS</span> Beneficio
 <span class="token keyword keyword-FROM">FROM</span> productos
@@ -513,20 +513,20 @@ Denominaremos <em>Listado</em> al resultado ofrecido por la Base de Datos al eje
 <span class="token keyword keyword-ORDER">ORDER</span> <span class="token keyword keyword-BY">BY</span> Beneficio <span class="token keyword keyword-DESC">DESC</span><span class="token punctuation">,</span> Nombre<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-17">✅ Ejercicio 17 </h4>
 <p>Listado de clientes cuyo representante de ventas sea el código 8 (<strong><code>CodigoEmpleadoRepVentas</code></strong>) y residan en la ciudad <em>Madrid</em> o <em>Fuenlabrada</em>. Mostrar los campos <strong><code>CodigoCliente</code></strong>, <strong><code>NombreCliente</code></strong>, <strong><code>Ciudad</code></strong>, <strong><code>Pais</code></strong> y <strong><code>CodigoEmpleadoRepVentas</code></strong>.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoCliente<span class="token punctuation">,</span> NombreCliente<span class="token punctuation">,</span> Ciudad<span class="token punctuation">,</span> Pais<span class="token punctuation">,</span> CodigoEmpleadoRepVentas
 <span class="token keyword keyword-FROM">FROM</span> clientes
 <span class="token keyword keyword-WHERE">WHERE</span> CodigoEmpleadoRepVentas <span class="token operator">=</span> <span class="token number">8</span> <span class="token operator">AND</span> <span class="token punctuation">(</span>Ciudad <span class="token operator">=</span> <span class="token string">'Madrid'</span> <span class="token operator">OR</span> Ciudad <span class="token operator">=</span> <span class="token string">'Fuenlabrada'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-18">✅ Ejercicio 18 </h4>
 <p>Listado de los diez productos más caros. Mostrar el <strong><code>CodigoProducto</code></strong>, <strong><code>Nombre</code></strong> y <strong><code>PrecioVenta</code></strong>.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoProducto<span class="token punctuation">,</span> Nombre<span class="token punctuation">,</span> PrecioVenta
 <span class="token keyword keyword-FROM">FROM</span> productos
@@ -534,30 +534,30 @@ Denominaremos <em>Listado</em> al resultado ofrecido por la Base de Datos al eje
 <span class="token keyword keyword-LIMIT">LIMIT</span> <span class="token number">10</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-19">✅ Ejercicio 19 </h4>
 <p>Listado de los productos vendidos en el pedido número 2 mostrando <strong><code>CodigoProducto</code></strong>, <strong><code>Cantidad</code></strong>, <strong><code>PrecioUnidad</code></strong> y el <strong><code>Importe</code></strong> (campo calculado como <strong><code>Cantidad</code></strong> * <strong><code>PrecioUnidad</code></strong>). La información se encuentra en la tabla detallepedidos.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoProducto<span class="token punctuation">,</span> Cantidad<span class="token punctuation">,</span> PrecioUnidad<span class="token punctuation">,</span> Cantidad <span class="token operator">*</span> PrecioUnidad <span class="token keyword keyword-AS">AS</span> Importe
 <span class="token keyword keyword-FROM">FROM</span> detallepedidos
 <span class="token keyword keyword-WHERE">WHERE</span> CodigoPedido <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-20">✅ Ejercicio 20 </h4>
 <p>Listado ordenado ascendentemente de códigos postales de clientes. Recuerda no repetir valores.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> CodigoPostal
 <span class="token keyword keyword-FROM">FROM</span> clientes
 <span class="token keyword keyword-ORDER">ORDER</span> <span class="token keyword keyword-BY">BY</span> CodigoPostal<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-21">✅ Ejercicio 21 </h4>
 <p>Listado de proveedores de los que tengamos productos com más de 50 unidades.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> Proveedor
 <span class="token keyword keyword-FROM">FROM</span> productos
@@ -565,50 +565,50 @@ Denominaremos <em>Listado</em> al resultado ofrecido por la Base de Datos al eje
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
 <h3 id="consultas-con-el-operador-like">Consultas con el operador <strong><code>LIKE</code></strong> </h3>
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-22">✅ Ejercicio 22 </h4>
 <p>Listado de productos cuyo nombre (<strong><code>Nombre</code></strong>) empiezan por <em>A</em>. Mostrar el nombre pero recuerda no repetir resultados.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> Nombre
 <span class="token keyword keyword-FROM">FROM</span> productos
 <span class="token keyword keyword-WHERE">WHERE</span> Nombre <span class="token operator">LIKE</span> <span class="token string">'A%'</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-23">✅ Ejercicio 23 </h4>
 <p>Listado de productos cuyo nombre (<strong><code>Nombre</code></strong>) acaba por <em>s</em>. Mostrar el nombre pero recuerda no repetir resultados.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> Nombre
 <span class="token keyword keyword-FROM">FROM</span> productos
 <span class="token keyword keyword-WHERE">WHERE</span> Nombre <span class="token operator">LIKE</span> <span class="token string">'%s'</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-24">✅ Ejercicio 24 </h4>
 <p>Listado de productos cuyo nombre (<strong><code>Nombre</code></strong>) contiene la cadena <em>ina</em>. Mostrar el nombre pero recuerda no repetir resultados.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> Nombre
 <span class="token keyword keyword-FROM">FROM</span> productos
 <span class="token keyword keyword-WHERE">WHERE</span> Nombre <span class="token operator">LIKE</span> <span class="token string">'%ina%'</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-25">✅ Ejercicio 25 </h4>
 <p>Listado de productos cuyo nombre (<strong><code>Nombre</code></strong>) tiene 7 letras. Mostrar el nombre pero recuerda no repetir resultados.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> Nombre
 <span class="token keyword keyword-FROM">FROM</span> productos
 <span class="token keyword keyword-WHERE">WHERE</span> Nombre <span class="token operator">LIKE</span> <span class="token string">'_______'</span><span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-26">✅ Ejercicio 26 </h4>
 <p>Listado de productos cuyo nombre (<strong><code>Nombre</code></strong>) no contiene la letra <em>a</em>. Mostrar el nombre pero recuerda no repetir resultados.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> Nombre
 <span class="token keyword keyword-FROM">FROM</span> productos
@@ -616,10 +616,10 @@ Denominaremos <em>Listado</em> al resultado ofrecido por la Base de Datos al eje
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
 <h3 id="consultas-con-el-operador-in">Consultas con el operador <strong><code>IN</code></strong> </h3>
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-27">✅ Ejercicio 27 </h4>
 <p>Nombre de los productos de las gamas <em>Herramientas</em> y <em>Ornamentales</em>. Mostrar <strong><code>Nombre</code></strong> y <strong><code>Gama</code></strong>. Ordenar el resultado por el Nombre.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> <span class="token keyword keyword-DISTINCT">DISTINCT</span> Nombre<span class="token punctuation">,</span> Gama
 <span class="token keyword keyword-FROM">FROM</span> productos
@@ -627,10 +627,10 @@ Denominaremos <em>Listado</em> al resultado ofrecido por la Base de Datos al eje
 <span class="token keyword keyword-ORDER">ORDER</span> <span class="token keyword keyword-BY">BY</span> Nombre<span class="token punctuation">;</span>
 </code></pre></div> <!-- fin caso de estudio -->
 </div> <!-- fin ejercicio -->
-<div class="ejercicio">
+<div class="box_bg_lightgreen">
 <h4 id="white_check_mark-ejercicio-28">✅ Ejercicio 28 </h4>
 <p>Listado de oficinas con el código, la ciudad y el país que no estén en España ni en EEUU.</p>
-<div class="caso_estudio">
+<div class="box_bg_lightgray">
 <p>💡 <em><strong>Solución</strong></em></p>
 <pre data-role="codeBlock" data-info="sql" class="language-sql sql"><code><span class="token keyword keyword-SELECT">SELECT</span> CodigoOficina<span class="token punctuation">,</span> Ciudad<span class="token punctuation">,</span> Pais
 <span class="token keyword keyword-FROM">FROM</span> oficinas
